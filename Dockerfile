@@ -22,7 +22,7 @@ RUN CGO_ENABLED=0 go build -ldflags="-s -w" -o /out/navidrome-lb-jams ./cmd/navi
 FROM debian:trixie-slim AS fetch
 ARG TARGETARCH
 ARG YTDLP_VERSION=2026.12.06
-ARG DENO_VERSION=v2.9.8
+ARG DENO_VERSION=v2.9.9
 RUN apt-get update \
 	&& apt-get install -y --no-install-recommends curl ca-certificates unzip \
 	&& rm -rf /var/lib/apt/lists/*
@@ -32,12 +32,12 @@ RUN set -eux; \
 	    YTDLP_ASSET=yt-dlp_linux; \
 	    YTDLP_SHA=babeaad74de6d6457ea026b3934fff8de57e0d65a353d93895957af07c427046; \
 	    DENO_ASSET=deno-x86_64-unknown-linux-gnu.zip; \
-	    DENO_SHA=e890975bc2549807bbcc0b584ffafda72cc7c93349dd99c80483dd784f6c4609 ;; \
+	    DENO_SHA=96d071a7efe3104f3aab665ea4cfd7be8268a9b0e1ecdb4648b0108da91dd909 ;; \
 	  arm64) \
 	    YTDLP_ASSET=yt-dlp_linux_aarch64; \
 	    YTDLP_SHA=08f4e51c5b8ed97db1a9ee4b0a30d4865472223f8ebb8684dc343f726e2cac31; \
 	    DENO_ASSET=deno-aarch64-unknown-linux-gnu.zip; \
-	    DENO_SHA=d49596c20b9788cf8f5d8ddf644103d4bde56ed239753f0bdb92ba9361d51905 ;; \
+	    DENO_SHA=038787cef2029b4c8260abfea17bbfd7b7af2d62e023d4d629d0006848c36df1 ;; \
 	  *) echo "unsupported TARGETARCH: $TARGETARCH" >&2; exit 1 ;; \
 	esac; \
 	curl -fsSL -o /tmp/yt-dlp "https://github.com/yt-dlp/yt-dlp/releases/download/${YTDLP_VERSION}/${YTDLP_ASSET}"; \
